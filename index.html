@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de Cadastro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --card: #181c27;
+      --border: #2a2f3f;
+      --accent: #6c8ef5;
+      --accent2: #a78bfa;
+      --text: #e8eaf0;
+      --muted: #7a8099;
+      --input-bg: #12151f;
+      --input-focus: #1a1f32;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      padding: 2rem;
+      background-image:
+        radial-gradient(ellipse 60% 50% at 20% 10%, rgba(108,142,245,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(167,139,250,0.06) 0%, transparent 70%);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.8rem 3rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(108,142,245,0.05);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 2.2rem;
+      font-weight: 300;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+      margin-bottom: 2.2rem;
+      opacity: 0.3;
+    }
+
+    .field {
+      margin-bottom: 1.4rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]::placeholder { color: var(--muted); opacity: 0.6; }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--accent);
+      background: var(--input-focus);
+      box-shadow: 0 0 0 3px rgba(108,142,245,0.12);
+    }
+
+    .group-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .radio-group, .check-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .radio-item, .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      padding: 0.55rem 0.9rem;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .radio-item:hover, .check-item:hover {
+      background: rgba(108,142,245,0.06);
+      border-color: rgba(108,142,245,0.15);
+    }
+
+    .radio-item input, .check-item input { display: none; }
+
+    .custom-radio, .custom-check {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--input-bg);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .custom-check { border-radius: 5px; }
+
+    .custom-radio::after {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .custom-check::after {
+      content: '✓';
+      font-size: 11px;
+      color: var(--accent);
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    input:checked ~ .custom-radio,
+    input:checked ~ .custom-check {
+      border-color: var(--accent);
+      background: rgba(108,142,245,0.12);
+    }
+
+    input:checked ~ .custom-radio::after,
+    input:checked ~ .custom-check::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .item-label {
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* Reorder inputs so custom comes after hidden input */
+    .radio-item, .check-item {
+      flex-direction: row;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 0.85rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      border-radius: 11px;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(108,142,245,0.25);
+    }
+
+    button[type="submit"]:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(108,142,245,0.35);
+    }
+
+    button[type="submit"]:active { transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Cadastro</h1>
+    <p class="subtitle">Preencha os campos abaixo para continuar</p>
+    <div class="divider"></div>
+
+    <form>
+      <div class="field">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" placeholder="Digite seu nome aqui">
+      </div>
+
+      <div class="field">
+        <label for="sobrenome">Sobrenome</label>
+        <input type="text" id="sobrenome" name="sobrenome" placeholder="Digite seu sobrenome aqui">
+      </div>
+
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha">
+      </div>
+
+      <div class="field">
+        <span class="group-label">Sexo</span>
+        <div class="radio-group">
+          <label class="radio-item">
+            <input type="radio" name="sexo" value="masculino">
+            <div class="custom-radio"></div>
+            <span class="item-label">Masculino</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="sexo" value="feminino">
+            <div class="custom-radio"></div>
+            <span class="item-label">Feminino</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="sexo" value="nao_declarado">
+            <div class="custom-radio"></div>
+            <span class="item-label">Não Declarado</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="group-label">Marque as opções de seu interesse</span>
+        <div class="check-group">
+          <label class="check-item">
+            <input type="checkbox" name="interesse" value="aspnet">
+            <div class="custom-check"></div>
+            <span class="item-label">ASP.NET</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="interesse" value="javascript">
+            <div class="custom-check"></div>
+            <span class="item-label">Javascript</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="interesse" value="php">
+            <div class="custom-check"></div>
+            <span class="item-label">PHP</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="interesse" value="python">
+            <div class="custom-check"></div>
+            <span class="item-label">Python</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+</body>
+</html>
